@@ -1,4 +1,4 @@
-# Tatame
+# SciSell - Simulador de Vendas
 
 Treino de vendas por voz. Um comprador fictício conversa com você ao vivo, com segredos que só conta se você perguntar bem. Depois, um avaliador ouve a reunião, dá notas e sugere falas melhores. App web instalável (PWA), sem servidor próprio.
 

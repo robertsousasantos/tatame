@@ -1,5 +1,5 @@
 // Guarda o app para abrir rápido e sem internet. Rede primeiro, para as atualizações chegarem logo.
-const CACHE = 'tatame-1';
+const CACHE = 'tatame-2';
 const FILES = ['./', 'index.html', 'base.css', 'style.css', 'fonts.css', 'manifest.webmanifest', 'icons/icon-192.png',
   ...['app', 'audio', 'base', 'engine', 'gemini', 'live', 'meeting', 'mic-worklet', 'sync'].map((f) => `js/${f}.js`),
   ...[400, 600, 800].map((w) => `fonts/schibsted-grotesk-latin-${w}-normal.woff2`)];
