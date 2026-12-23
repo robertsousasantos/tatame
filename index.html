@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tatame: treino de vendas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com wss://generativelanguage.googleapis.com https://api.github.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2036d0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Seções"><strong>Tatame</strong><button data-view="reuniao">Treinar</button><button data-view="reunioes">Reuniões</button><button data-view="oferta">Oferta</button><button data-view="ajustes">Ajustes</button></nav>
+<main>
+  <p id="preview" role="alert" hidden></p>
+  <section id="reuniao">
+    <div id="home">
+      <div class="cover"><h1>Quem sobe no tatame hoje?</h1><p>Um comprador que não vai facilitar. Erre aqui, não na frente do cliente.</p></div>
+      <div class="page">
+        <h3>Tipo de reunião</h3><div id="phases" class="pick" role="radiogroup" aria-label="Tipo de reunião"></div>
+        <h3>Comprador</h3><div id="buyers" class="pick" role="radiogroup" aria-label="Perfil do comprador"></div>
+        <h3>Dificuldade</h3><div id="levels" class="pick" role="radiogroup" aria-label="Dificuldade"></div>
+        <label>Algo específico? (opcional)<input id="custom" placeholder="Ex.: diretora de uma startup de biotecnologia que já usa outra agência"></label>
+        <div id="need" hidden></div>
+        <button id="prepare" class="primary big">Chamar o comprador</button>
+        <div id="visit" hidden></div>
+      </div>
+    </div>
+    <div id="live" hidden>
+      <div id="balance"><div class="me"><span id="shareText">você</span></div><div class="them"><span id="buyerName"></span></div></div>
+      <div class="bar"><span id="status" role="status"></span><span id="clock"></span></div>
+      <div id="lines"></div>
+      <div id="tip" role="status" hidden></div>
+      <div id="dock"><button id="hint">Me dá uma dica</button><button id="mute" aria-pressed="false">Silenciar</button><button id="end" class="primary">Encerrar</button></div>
+    </div>
+  </section>
+  <section id="reunioes" class="page" hidden><h1>Reuniões</h1><div id="progress" hidden></div><div id="list"></div></section>
+  <section id="oferta" class="page" hidden><h1>Minha oferta</h1>
+    <p>O comprador usa isto para fazer perguntas plausíveis, e o avaliador, para checar o que você prometeu. Fica neste aparelho e vai para o Google durante os treinos.</p>
+    <label>O que você vende<textarea id="what" rows="3" placeholder="Em palavras simples: o que é, o que o cliente recebe, em quanto tempo"></textarea></label><br>
+    <label>Preço e condições<textarea id="price" rows="2" placeholder="Valores, prazo mínimo, o que pode e o que não pode negociar"></textarea></label><br>
+    <label>Provas e resultados<textarea id="proof" rows="2" placeholder="Só o que é verdade e você pode contar"></textarea></label><br>
+    <label>Para quem você vende<textarea id="target" rows="2" placeholder="Cargos, segmentos, tamanho de empresa"></textarea></label>
+    <h2>Respostas prontas</h2><div id="answers"></div>
+  </section>
+  <section id="ajustes" class="page" hidden><h1>Ajustes</h1>
+    <h2>Chave do Gemini</h2>
+    <p>Crie a sua em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Ela fica só neste aparelho e vai apenas para o Google.</p>
+    <div class="row"><input id="key" type="password" autocomplete="off" spellcheck="false" aria-label="Chave de API do Gemini"><button id="testKey">Salvar e testar</button></div>
+    <p id="keyMsg" role="status"></p>
+    <h2>Sincronizar aparelhos</h2>
+    <p>Os textos podem ficar num repositório <strong>privado</strong> seu no GitHub, para o celular e o computador verem a mesma coisa. Use um <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">token restrito</a> a ele, com permissão Contents: Read and write. O mesmo repositório serve para todos os seus apps.</p>
+    <div class="grid"><label>Repositório<input id="repo" placeholder="usuario/meus-registros" autocomplete="off" spellcheck="false"></label><label>Token<input id="token" type="password" autocomplete="off"></label></div>
+    <div class="row"><button id="syncNow">Salvar e sincronizar</button><span id="syncMsg" role="status"></span></div>
+    <h2>Cópia de segurança</h2>
+    <div class="row"><button id="export">Baixar cópia</button><label class="button">Restaurar cópia<input id="import" type="file" accept=".json" hidden></label><button id="install" hidden>Instalar app</button></div>
+  </section>
+</main>
+<div id="toast" role="alert" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
